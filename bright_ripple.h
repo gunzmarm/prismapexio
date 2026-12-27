@@ -12,6 +12,8 @@ namespace bright_ripple {
     void compute_pairwise_sum_max();
     void measure_utf8_byte_length();
     void clamp_value_branchless();
+    void merge_k_sorted_lists();
+    void permute_indices_bit_reversal();
 
 }
 
