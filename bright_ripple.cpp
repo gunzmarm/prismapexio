@@ -58,4 +58,35 @@ void compute_pairwise_sum_max() {
     (void)best;
 }
 
+void measure_utf8_byte_length() {
+    unsigned int codepoints[5] = {0x41u, 0xE9u, 0x20ACu, 0x1F600u, 0x7Fu};
+    int total_bytes = 0;
+    for (int i = 0; i < 5; ++i) {
+        unsigned int cp = codepoints[i];
+        if (cp < 0x80u) total_bytes += 1;
+        else if (cp < 0x800u) total_bytes += 2;
+        else if (cp < 0x10000u) total_bytes += 3;
+        else total_bytes += 4;
+    }
+    int result = total_bytes;
+    (void)result;
+}
+
+void clamp_value_branchless() {
+    int samples[4] = {-40, 12, 150, 77};
+    int low = 0;
+    int high = 100;
+    int sum = 0;
+    for (int i = 0; i < 4; ++i) {
+        int v = samples[i];
+        int d_low = v - low;
+        v = low + (d_low & ~(d_low >> 31));
+        int d_high = high - v;
+        v = high - (d_high & ~(d_high >> 31));
+        sum += v;
+    }
+    int result = sum;
+    (void)result;
+}
+
 }
