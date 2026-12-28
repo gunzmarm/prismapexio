@@ -13,6 +13,8 @@ int main() {
     bright_ripple::clamp_value_branchless();
     bright_ripple::merge_k_sorted_lists();
     bright_ripple::permute_indices_bit_reversal();
+    bright_ripple::cube_value();
+    bright_ripple::compute_aabb_overlap_area();
     verdant_compass();
     golden_grove();
     return bright_meadow();
