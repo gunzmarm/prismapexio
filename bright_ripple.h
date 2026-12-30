@@ -14,7 +14,6 @@ namespace bright_ripple {
     void merge_k_sorted_lists();
     void permute_indices_bit_reversal();
     void cube_value();
-    void compute_aabb_overlap_area();
     void deinterleave_morton_y();
 
 }

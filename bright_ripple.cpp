@@ -121,19 +121,6 @@ void cube_value() {
     (void)cube;
 }
 
-void compute_aabb_overlap_area() {
-    int a[4] = {0, 0, 6, 4};
-    int b[4] = {2, -1, 9, 3};
-    int left = a[0] > b[0] ? a[0] : b[0];
-    int bottom = a[1] > b[1] ? a[1] : b[1];
-    int right = a[2] < b[2] ? a[2] : b[2];
-    int top = a[3] < b[3] ? a[3] : b[3];
-    int width = right - left;
-    int height = top - bottom;
-    int result = (width > 0 && height > 0) ? width * height : 0;
-    (void)result;
-}
-
 void deinterleave_morton_y() {
     unsigned int code = 0xC3A5u;
     unsigned int compacted = code >> 1;
