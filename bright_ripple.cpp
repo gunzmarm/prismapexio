@@ -46,20 +46,6 @@ void compute_determinant_two_by_two() {
     (void)result;
 }
 
-void measure_utf8_byte_length() {
-    unsigned int codepoints[5] = {0x41u, 0xE9u, 0x20ACu, 0x1F600u, 0x7Fu};
-    int total_bytes = 0;
-    for (int i = 0; i < 5; ++i) {
-        unsigned int cp = codepoints[i];
-        if (cp < 0x80u) total_bytes += 1;
-        else if (cp < 0x800u) total_bytes += 2;
-        else if (cp < 0x10000u) total_bytes += 3;
-        else total_bytes += 4;
-    }
-    int result = total_bytes;
-    (void)result;
-}
-
 void clamp_value_branchless() {
     int samples[4] = {-40, 12, 150, 77};
     int low = 0;
