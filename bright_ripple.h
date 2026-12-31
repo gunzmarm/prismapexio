@@ -14,6 +14,8 @@ namespace bright_ripple {
     void permute_indices_bit_reversal();
     void cube_value();
     void deinterleave_morton_y();
+    void compute_pairwise_sum_max();
+    void measure_utf8_byte_length();
 
 }
 

@@ -119,4 +119,30 @@ void deinterleave_morton_y() {
     (void)result;
 }
 
+void compute_pairwise_sum_max() {
+    std::vector<int> nums = {-5, 3, 8, -2, 11, 0, 7};
+    long long best = static_cast<long long>(nums[0]) + nums[1];
+    for (std::size_t i = 0; i < nums.size(); ++i) {
+        for (std::size_t j = i + 1; j < nums.size(); ++j) {
+            long long s = static_cast<long long>(nums[i]) + nums[j];
+            if (s > best) best = s;
+        }
+    }
+    (void)best;
+}
+
+void measure_utf8_byte_length() {
+    unsigned int codepoints[5] = {0x41u, 0xE9u, 0x20ACu, 0x1F600u, 0x7Fu};
+    int total_bytes = 0;
+    for (int i = 0; i < 5; ++i) {
+        unsigned int cp = codepoints[i];
+        if (cp < 0x80u) total_bytes += 1;
+        else if (cp < 0x800u) total_bytes += 2;
+        else if (cp < 0x10000u) total_bytes += 3;
+        else total_bytes += 4;
+    }
+    int result = total_bytes;
+    (void)result;
+}
+
 }

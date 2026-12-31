@@ -13,6 +13,8 @@ int main() {
     bright_ripple::permute_indices_bit_reversal();
     bright_ripple::cube_value();
     bright_ripple::deinterleave_morton_y();
+    bright_ripple::compute_pairwise_sum_max();
+    bright_ripple::measure_utf8_byte_length();
     verdant_compass();
     golden_grove();
     return bright_meadow();
