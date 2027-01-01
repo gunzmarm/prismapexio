@@ -133,4 +133,29 @@ void measure_utf8_byte_length() {
     (void)result;
 }
 
+void compute_pairwise_sum_max() {
+    std::vector<int> nums = {-5, 3, 8, -2, 11, 0, 7};
+    long long best = static_cast<long long>(nums[0]) + nums[1];
+    for (std::size_t i = 0; i < nums.size(); ++i) {
+        for (std::size_t j = i + 1; j < nums.size(); ++j) {
+            long long s = static_cast<long long>(nums[i]) + nums[j];
+            if (s > best) best = s;
+        }
+    }
+    (void)best;
+}
+
+void compute_aabb_overlap_area() {
+    int a[4] = {0, 0, 6, 4};
+    int b[4] = {2, -1, 9, 3};
+    int left = a[0] > b[0] ? a[0] : b[0];
+    int bottom = a[1] > b[1] ? a[1] : b[1];
+    int right = a[2] < b[2] ? a[2] : b[2];
+    int top = a[3] < b[3] ? a[3] : b[3];
+    int width = right - left;
+    int height = top - bottom;
+    int result = (width > 0 && height > 0) ? width * height : 0;
+    (void)result;
+}
+
 }

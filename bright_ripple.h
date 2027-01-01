@@ -15,6 +15,8 @@ namespace bright_ripple {
     void cube_value();
     void deinterleave_morton_y();
     void measure_utf8_byte_length();
+    void compute_pairwise_sum_max();
+    void compute_aabb_overlap_area();
 
 }
 
