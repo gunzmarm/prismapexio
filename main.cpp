@@ -14,8 +14,6 @@ int main() {
     bright_ripple::cube_value();
     bright_ripple::deinterleave_morton_y();
     bright_ripple::measure_utf8_byte_length();
-    bright_ripple::compute_pairwise_sum_max();
-    bright_ripple::compute_aabb_overlap_area();
     verdant_compass();
     golden_grove();
     return bright_meadow();
